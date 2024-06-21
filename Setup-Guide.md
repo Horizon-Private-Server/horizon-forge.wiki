@@ -86,4 +86,4 @@ Alternatively, you may choose to skip this step. Though we do not recommend you 
 
 ![setup-part5](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/adb76d30-3b53-4eff-9706-3ea7b179c88f)
 
-This process will take awhile. Once done you will be ready to begin making your first custom map. If you wish to learn more about how to do that, please refer to [the creating a new custom map guide](./GETTING_STARTED.md).
+This process will take awhile. Once done you will be ready to begin making your first custom map. If you wish to learn more about how to do that, please refer to [[the creating a new custom map guide|Getting Started]].
