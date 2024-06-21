@@ -39,7 +39,7 @@ There exist 5 types of models. Each type renders geometry but has additional fea
 
 Developed by Naughty Dog for the Jak and Daxter series, `Tfrags` are essentially groups of faces that transition between of high and low geometries as the camera moves closer/further away.
 
-![tfrag lod transition](./images/tfrag-lod.gif)
+https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/a2a47ef9-f65a-4444-ba3a-a8b63ba5c770
 > Demonstrating the transition between LODs. The curved edge gains and loses an extra vertex per edge.
 
 `Tfrags` are not instanced and as such tend to be used for unique geometry like terrain and some buildings. For an instanced version of `Tfrags` refer to [Ties](#ties-instanced-tfrags).
@@ -48,7 +48,7 @@ Developed by Naughty Dog for the Jak and Daxter series, `Tfrags` are essentially
 
 `Tfrags` are difficult to edit because the original geometry has been grouped into arbitrary fragments to optimize rendering. The door to a building, for example, may partly share a tfrag with some faces from floor of the building, and some faces from the outside ground. Making it difficult to simple move or delete the building, since some of the terrain would be moved with it.
 
-![tfrag delete](./images/tfrag-delete.gif)
+![tfrag-delete](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/d9f361de-dacc-4036-b987-6cbb5bc7de8a)
 
 #### Textures
 
@@ -58,13 +58,13 @@ Editing `tfrag` textures will be converted and packed when the map is built. Ref
 
 `Tfrags` use [occlusion](./GETTING_STARTED.md#occlusion) to minimize overdraw. You may view which octants will render a given `tfrag` by checking the `Render Octants` toggle in the `TfragChunk` component.
 
-![tfrag occlusion](./images/tfrag-occlusion.png)
+![tfrag-occlusion](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/a479f727-398d-4be0-b50a-71cdf5757bde)
 
 ### Ties (Instanced Tfrags)
 
 TIEs (Tfrag Instance Engine) are `Tfrags` that can be drawn multiple times with different transformation matrices and vertex colors. This makes them particular useful for custom maps as we can simply create a new instance of an existing `Tie` and place it where we like.
 
-![adding new tie](./images/tie-add.gif)
+![tie-add](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/eff1fea5-d6d3-4339-99d2-597a65a5b85b)
 
 #### Reflection Matrix
 
@@ -72,26 +72,25 @@ Insomniac levels often contain `Ties` whose transformation matrices cannot be de
 
 Generally, the `Reflection` matrix is only useful for imported instances. For custom placed instances, it is recommended to clear the matrix.
 
-![tie reflection matrix](./images/tie-reflection.gif)
-
+![tie-reflection](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/9f07b3b7-fbe6-4c49-86ce-2cb5036a63f3)
 
 #### Vertex Colors
 
 Forge supports generated uniform vertex colors for any `Tie` instance. Instances that were imported from a level may contain non-uniform vertex colors. If left unchanged, Forge will export the instance with the non-uniform vertex colors. Forge will not properly render these colors in the editor, however. Always test your map on PS2/PCSX2 before finalizing any changes.
 
-![tie edit colors](./images/tie-colors.gif)
+![tie-colors](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/2ac7c10a-81b5-4d80-a706-d1cb983022b5)
 
 #### Occlusion
 
 `Ties` use [occlusion](./GETTING_STARTED.md#occlusion) to minimize overdraw. You may view which octants will render a given `Tie` by checking the `Render Octants` toggle in the `Tie` component.
 
-![tie occlusion](./images/tie-occlusion.png)
+![tie-occlusion](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/5ac72ec1-5f78-4011-8e71-e53917305b94)
 
 #### Collision
 
 `Ties` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Ties` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [collision ID](./GETTING_STARTED.md#collision-types).
 
-![tie collision](./images/tie-collision.gif)
+![tie-collision](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/65246c1d-0ecb-4d62-bbbe-6fe468a28328)
 > You may also override the default collider with a custom one using the `Instanced Collider Override` field in the inspector.
 
 ### Shrubs
@@ -104,13 +103,13 @@ Insomniac levels often contain `Shrubs` whose transformation matrices cannot be 
 
 Generally, the `Reflection` matrix is only useful for imported instances. For custom placed instances, it is recommended to clear the matrix.
 
-![shrub reflection matrix](./images/shrub-reflection.gif)
+![shrub-reflection](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/4ed220a3-e944-44ee-93f1-17d43b10463e)
 
 #### Collision
 
 `Shrubs` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Shrubs` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [collision ID](./GETTING_STARTED.md#collision-types).
 
-![shrub collision](./images/shrub-collision.gif)
+![shrub-collision](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/3bb2b2aa-732b-474b-a8f6-3663caaf2f3c)
 > You may also override the default collider with a custom one using the `Instanced Collider Override` field in the inspector.
 
 #### Other Properties
@@ -139,7 +138,7 @@ You can edit a `Moby`'s `PVars` in the Inspector. These are populated from a [js
 
 You are welcome to open an issue asking for missing `PVars` to be added for a `Moby`. We also accept PRs :).
 
-![moby pvars](./images/moby-pvars.png)
+![moby-pvars](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/dba7876b-363f-47f2-b259-ba3ddfdb4ec5)
 
 #### Other Properties
 
