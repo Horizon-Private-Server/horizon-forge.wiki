@@ -195,4 +195,23 @@ In Forge, they are an object with a `Cuboid` component. The component exposes th
 
 ## Splines
 
+Splines are an ordered collection of points in space. Splines are typically used for mob/moby pathing in Singleplayer and in some cases in Multiplayer (UYA rangers). Splines are also used in Deadlocked to dynamically construct a mesh for water puddles and acid pools.
+
+![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/0aed4bcc-9b51-4e61-8fe1-1797a016403c)
+> Water Tristrip moby. References a spline to construct a mesh from its vertices. Rendered with a special shader. Used for water/acid.
+
 ## Areas
+
+Areas are groups of [splines](#splines) and/or [cuboids](#cuboids).
+
+### Hill Area
+
+In Deadlocked Multiplayer, an `Area` is used to group all the hill cuboids together. When adding and deleting hill cuboids, make sure that the hill area is updated with the correct cuboids.
+![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/f2ed66f3-36a4-47f3-9147-f8b9250d10c0)
+> The Hill moby references an area that groups each of the hill cuboids together. A blue line is used to show the relationship between the hill moby and the referenced area/cuboids.
+
+### Water Area (Lava)
+
+In Deadlocked, there is a `moby` that will render groups of splines with a water shader. The only place this is used in Multiplayer is for Battledome's lava.
+![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/6e717c3e-1177-4745-a058-c16a9c7bfae5)
+> 
