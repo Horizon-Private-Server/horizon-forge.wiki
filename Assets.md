@@ -31,7 +31,7 @@ Ratchet and Clank maps are composed of a variety of different assets. Assets can
 
 ## Models
 
-There exist 5 types of models. Each type renders geometry but has additional features and/or limitations that make it useful for specific usecases.
+There exist 5 types of models. Each type renders geometry but has additional features and/or limitations that make it useful for specific use cases.
 
 > NOTE: For more information on Tfrags, Ties, and Shrubs please refer to this presentation: https://www.slideserve.com/dcallaway/the-technology-of-jak-amp-daxter-powerpoint-ppt-presentation
 
