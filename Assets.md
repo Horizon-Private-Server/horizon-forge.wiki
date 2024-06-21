@@ -35,22 +35,22 @@ There exist 5 types of models. Each type renders geometry but has additional fea
 
 ## Tfrags (Tessellating Fragments)
 
-Developed by Naughty Dog for the Jak and Daxter series, `Tfrags` are essentially groups of faces that transition between of high and low geometries as the camera moves closer/further away.
+Developed by Naughty Dog for the Jak and Daxter series, `Tfrags` are essentially groups of faces that transition between high and low versions of the model as the camera moves closer/further away.
 
 https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/a2a47ef9-f65a-4444-ba3a-a8b63ba5c770
-> Demonstrating the transition between LODs. The curved edge gains and loses an extra vertex per edge.
+> Demonstrating the transition between LODs. The curved edge gains and loses vertices as the camera moves closer/further.
 
 `Tfrags` are not instanced and as such tend to be used for unique geometry like terrain and some buildings. For an instanced version of `Tfrags` refer to [Ties](#ties-instanced-tfrags).
 
 ### Editing
 
-`Tfrags` are difficult to edit because the original geometry has been grouped into arbitrary fragments to optimize rendering. The door to a building, for example, may partly share a tfrag with some faces from floor of the building, and some faces from the outside ground. Making it difficult to simple move or delete the building, since some of the terrain would be moved with it.
+`Tfrags` are difficult to edit because the original geometry has been grouped into arbitrary fragments to optimize rendering. The door to a building, for example, may partly share a `tfrag` with some faces from floor of the building, and some faces from the outside ground. Making it difficult to simply move or delete the building, since some of the terrain would be moved with it.
 
 ![tfrag-delete](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/d9f361de-dacc-4036-b987-6cbb5bc7de8a)
 
 ### Textures
 
-Editing `tfrag` textures will be converted and packed when the map is built. Refer to the [Texture Editing guide](./GETTING_STARTED.md#texture-editing) for more information on texture editing.
+Forge supports repacking `tfrag` textures. Refer to the [[Texture Editing guide|Getting Started#texture-editing]] for more information on texture editing.
 
 ### Occlusion
 
