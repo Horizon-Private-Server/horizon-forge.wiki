@@ -164,4 +164,4 @@ The `Sky` is a special object that is rendered in the background. It is an objec
 
 ### Editing
 
-The `Sky` is currently not editable in Forge. You may import an existing `Sky` from another map using the [[Level Importer|#level-importer]].
+The `Sky` is currently not editable in Forge. You may import an existing `Sky` from another map using the [[Level Importer|Getting Started#level-importer]].
