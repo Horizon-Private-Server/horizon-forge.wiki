@@ -25,6 +25,7 @@ Ratchet and Clank maps are composed of a variety of different assets. Assets can
     - [Editing](#editing-2)
 - [World Data](#world-data)
   - [Cuboids](#cuboids)
+    - [Types and Subtypes](#types-and-subtypes)
   - [Splines](#splines)
   - [Areas](#areas)
 
