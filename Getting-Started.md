@@ -1,6 +1,6 @@
 This guide will walk you through creating a brand new custom map.
 
-## Table of Contents
+# Table of Contents
 - [Setup](#setup)
 - [Editor Layout](#editor-layout)
   - [Scene View](#scene-view)
