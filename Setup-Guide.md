@@ -1,7 +1,7 @@
 This page provides a step-by-step guide for setting up Forge on your machine.
 > NOTE: Forge is Windows only at the moment.
 
-## Table of Contents
+# Table of Contents
 - [Dependencies](#dependencies)
   - [Unity Editor](#1-unity-editor)
   - [Blender](#2-blender)
