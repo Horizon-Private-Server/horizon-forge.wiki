@@ -1,5 +1,3 @@
-# Assets
-
 Ratchet and Clank maps are composed of a variety of different assets. Assets can be sounds, textures, models, code, or any form of data.
 
 > NOTE: For a more complete guide on the underlying data please refer to the [wrench docs](https://github.com/chaoticgd/wrench/tree/master/docs#the-games).
