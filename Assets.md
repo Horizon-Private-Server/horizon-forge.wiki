@@ -54,13 +54,14 @@ Forge supports repacking `tfrag` textures. Refer to the [[Texture Editing guide|
 
 ### Occlusion
 
-`Tfrags` use [occlusion](./GETTING_STARTED.md#occlusion) to minimize overdraw. You may view which octants will render a given `tfrag` by checking the `Render Octants` toggle in the `TfragChunk` component.
+`Tfrags` use [[occlusion|Getting Started#occlusion]] to skip the rendering of occluded objects. You may view which octants will render a given `tfrag` by checking the `Render Octants` toggle in the `TfragChunk` component. Octants will appear as blue squares.
 
 ![tfrag-occlusion](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/a479f727-398d-4be0-b50a-71cdf5757bde)
+> Remember that each octant encloses a 4x4x4 cube. The blue cubes used for visualization are 1x1x1.
 
 ## Ties (Instanced Tfrags)
 
-TIEs (Tfrag Instance Engine) are `Tfrags` that can be drawn multiple times with different transformation matrices and vertex colors. This makes them particular useful for custom maps as we can simply create a new instance of an existing `Tie` and place it where we like.
+TIEs (Tfrag Instance Engine) are `Tfrags` that can be drawn multiple times with different transformation matrices and vertex colors. This makes them particularly useful for custom maps as we can simply create a new instance of an existing `Tie` and place it where we like.
 
 ![tie-add](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/eff1fea5-d6d3-4339-99d2-597a65a5b85b)
 
@@ -68,44 +69,45 @@ TIEs (Tfrag Instance Engine) are `Tfrags` that can be drawn multiple times with 
 
 Insomniac levels often contain `Ties` whose transformation matrices cannot be decomposed into a `Position`, `Rotation`, and `Scale` without losing information. The `Reflection` matrix contains the extra information about how the instance is placed so that the `Tie` will render correctly in Forge and in game. However the matrix introduces some challenges/limitations.
 
-Generally, the `Reflection` matrix is only useful for imported instances. For custom placed instances, it is recommended to clear the matrix.
+Generally, the `Reflection` matrix is only useful for imported instances. For custom placed instances, it is recommended to reset the `Reflection` matrix.
 
 ![tie-reflection](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/9f07b3b7-fbe6-4c49-86ce-2cb5036a63f3)
 
 ### Vertex Colors
 
-Forge supports generated uniform vertex colors for any `Tie` instance. Instances that were imported from a level may contain non-uniform vertex colors. If left unchanged, Forge will export the instance with the non-uniform vertex colors. Forge will not properly render these colors in the editor, however. Always test your map on PS2/PCSX2 before finalizing any changes.
+Forge supports generating uniform vertex colors for any `Tie` instance. Instances that were imported from a level may contain non-uniform vertex colors. If left unchanged, Forge will export the instance with the non-uniform vertex colors. Forge will not properly render these colors in the editor, however. Always test your map on PS2/PCSX2 before finalizing any changes.
 
 ![tie-colors](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/2ac7c10a-81b5-4d80-a706-d1cb983022b5)
 
 ### Occlusion
 
-`Ties` use [occlusion](./GETTING_STARTED.md#occlusion) to minimize overdraw. You may view which octants will render a given `Tie` by checking the `Render Octants` toggle in the `Tie` component.
+`Ties` use [[occlusion|Getting Started#occlusion]] to skip the rendering of occluded objects. You may view which octants consider a `tie` visible by checking the `Render Octants` toggle in the `Tie` component. Octants will appear as blue squares.
 
 ![tie-occlusion](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/5ac72ec1-5f78-4011-8e71-e53917305b94)
+> Remember that each octant encloses a 4x4x4 cube. The blue cubes used for visualization are 1x1x1.
 
 ### Collision
 
-`Ties` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Ties` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [collision ID](./GETTING_STARTED.md#collision-types).
+`Ties` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Ties` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [[collision ID|Getting Started#collsion-types]].
 
 ![tie-collision](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/65246c1d-0ecb-4d62-bbbe-6fe468a28328)
 > You may also override the default collider with a custom one using the `Instanced Collider Override` field in the inspector.
 
 ## Shrubs
 
-`Shrubs` are more simple, instanced geometry. They do not tessellate like `Tfrags` and `Ties`. Most don't have any additional LODs while some do in the form of billboards. Despite the name, `Shrubs` can be used for a variety of organic and inorganic objects. They tend to be small and numerous, though there are exceptions.
+`Shrubs` are also instanced geometry but they do not tessellate like `Tfrags` and `Ties`. `Shrubs` either have a single LOD, or they have a single LOD with a billboard texture. Despite the name, `Shrubs` can be used for a variety of organic and inorganic objects. They tend to be small and numerous, though there are exceptions.
 
 ### Reflection Matrix
 
-Insomniac levels often contain `Shrubs` whose transformation matrices cannot be decomposed into a `Position`, `Rotation`, and `Scale` without losing information. The `Reflection` matrix contains the extra information about how the instance is placed so that the `Shrub` will render correctly in Forge and in game. However the matrix introduces some challenges/limitations.
+Insomniac levels often contain `Shrubs` whose transformation matrices cannot be decomposed into a `Position`, `Rotation`, and `Scale` without losing information. The `Reflection` matrix contains the extra information about how the instance is placed so that the `Shrubs` will render correctly in Forge and in game. However the matrix introduces some challenges/limitations.
 
-Generally, the `Reflection` matrix is only useful for imported instances. For custom placed instances, it is recommended to clear the matrix.
+Generally, the `Reflection` matrix is only useful for imported instances. For custom placed instances, it is recommended to reset the `Reflection` matrix.
 
 ![shrub-reflection](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/4ed220a3-e944-44ee-93f1-17d43b10463e)
 
 ### Collision
 
-`Shrubs` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Shrubs` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [collision ID](./GETTING_STARTED.md#collision-types).
+`Shrubs` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Shrubs` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [[collision ID|Getting Started#collision-types]].
 
 ![shrub-collision](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/3bb2b2aa-732b-474b-a8f6-3663caaf2f3c)
 > You may also override the default collider with a custom one using the `Instanced Collider Override` field in the inspector.
@@ -119,20 +121,28 @@ Generally, the `Reflection` matrix is only useful for imported instances. For cu
 
 ## Mobys
 
-`Mobys` are non-static objects that can move, rotate, scale, spawn, despawn, and execute their own code, per instance. Examples are Ratchet, every gadget, every projectile, every mob, every vehicle, bolts, etc.
+`Mobys` are non-static objects that can move, rotate, scale, spawn, despawn, and execute custom code, per instance at runtime. Examples are Ratchet, every gadget, every projectile, every mob, every vehicle, bolts, etc.
 
-Because a `Moby` has its own code and its own properties (`PVars`), it is very easy to crash the game when editing/importing them.
+Because a `Moby` has its own code and its own properties (`PVars`), it is very easy to crash the game when editing/importing them. We recommend that you rebuild and test your map after adding and removing `mobys`.
 
 ### PVars
 
-`PVars` are a block of data that is associated with a `Moby` instance. This data is different for each `Moby` class. Meaning a puma will share the same data structure as other pumas, but a different data structure than a hoverbike, for example.
+`PVars` are a block of data that is associated with a `Moby` instance. This data is different for each `Moby` class. For example, a puma will share the same data structure as other pumas, but have a different data structure than a hoverbike. Each puma instance, however, will have its own data. The data itself between instances may or may not be the same.
 
 #### What is the data in a given `Moby`'s `PVars` used for?
 Well that depends. Much of it could be unused. Much of it could be used as a working buffer during runtime. But much of it is often used for configuration.
 
+#### Examples
+
+* Healthbox Moby (6898) has a field that indicates how long before it will respawn after being consumed. This field is stored in the `PVars` for each healthbox `moby`.
+  ![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/4c251448-e009-42a1-ba73-2316b0ac523a)
+
+* Conquest Node Moby (8309) has multiple fields that are references to other `mobys`. These relationships are visualized in the editor with a line connecting them.
+  ![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/0ad42c7c-29d6-45a3-89b5-a97ac7452df2)
+
 #### Editing
 
-You can edit a `Moby`'s `PVars` in the Inspector. These are populated from a [json file](../pvar_overlay.json) in Forge. These are incomplete, meaning that there will by `Mobys` that do not have `PVars` in the Inspector, but they do in game. There will also be `Mobys` that have `PVars` in the Inspector, but some fields that are used in game are missing.
+You can edit a `Moby`'s `PVars` in the Inspector. These are populated from a [json file](https://github.com/Horizon-Private-Server/horizon-forge/blob/develop/pvar_overlay.json) in Forge. These are incomplete, meaning that there will by `Mobys` that do not have `PVars` in the Inspector, but they do in game. There will also be `Mobys` that have `PVars` in the Inspector, but some fields that are used in game are missing.
 
 You are welcome to open an issue asking for missing `PVars` to be added for a `Moby`. We also accept PRs :).
 
@@ -150,8 +160,8 @@ You are welcome to open an issue asking for missing `PVars` to be added for a `M
 
 ## Sky
 
-The `Sky` is a special object that is rendered in the background. It is a mesh usually consisting of layers with different angular velocity. It uses vertex colors to blend the different layers together.
+The `Sky` is a special object that is rendered in the background. It is an object usually consisting of layers. Each layer is a mesh, with zero or more textures, and angular velocity. Each mesh uses the alpha channel in vertex colors to blend together.
 
 ### Editing
 
-The `Sky` is currently not editable in Forge. To use another `Sky`, you must import from another level.
+The `Sky` is currently not editable in Forge. You may import an existing `Sky` from another map using the [[Level Importer|#level-importer]].
