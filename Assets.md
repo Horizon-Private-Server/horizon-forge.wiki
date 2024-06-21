@@ -23,10 +23,10 @@ Ratchet and Clank maps are composed of a variety of different assets. Assets can
     - [Other Properties](#other-properties-1)
   - [Sky](#sky)
     - [Editing](#editing-2)
-- [World Data]()
-  - [Cuboids]()
-  - [Splines]()
-  - [Areas]()
+- [World Data](#world-data)
+  - [Cuboids](#cuboids)
+  - [Splines](#splines)
+  - [Areas](#areas)
 
 # Models
 
@@ -168,3 +168,30 @@ The `Sky` is a special object that is rendered in the background. It is an objec
 ### Editing
 
 The `Sky` is currently not editable in Forge. You may import an existing `Sky` from another map using the [[Level Importer|Getting Started#level-importer]].
+
+
+# World Data
+
+## Cuboids
+
+Cuboids are a pair of matrices used for Multiplayer spawn points, trigger volumes, and King of the Hill (DL) volumes.
+
+### Types and Subtypes
+
+In Forge, they are an object with a `Cuboid` component. The component exposes the `Type` and `Subtype` fields. These can be used to configure player, hills, and CTF flag spawns.
+
+![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/2d06fd65-faf1-4acf-8c00-2fcf28047228)
+
+| Type | Subtype | Description |
+| ---- | ------- | ----------- |
+| Player | Default | Regular player spawn. Used for Deathmatch, KOTH, and Juggernaut. |
+| Player | Blue Flag Spawn | Spawn point for Blue Team in CTF (Deadlocked Only). |
+| Player | Red Flag Spawn | Spawn point for Red Team in CTF (Deadlocked Only). |
+| Player | Green Flag Spawn | Spawn point for Green Team in CTF (Deadlocked Only). |
+| Player | Orange Flag Spawn | Spawn point for Orange Team in CTF (Deadlocked Only). |
+| Hill Square | N/A | KOTH square hill volume (Deadlocked Only). |
+| Hill Circle | N/A | KOTH circle hill volume (Deadlocked Only). |
+
+## Splines
+
+## Areas
