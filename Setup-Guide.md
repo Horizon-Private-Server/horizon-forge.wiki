@@ -48,7 +48,7 @@ The ISOs for each game can be ripped from your physical disk.
 
 ## 1. Download Forge
 
-Navigate to the [releases tab](https://github.com/Horizon-Private-Server/horizon-forge-dl/releases/latest) and download the latest `forge.zip` and `tools-windows.zip`.
+Navigate to the [releases tab](https://github.com/Horizon-Private-Server/horizon-forge/releases/latest) and download the latest `forge.zip` and `tools-windows.zip`.
 
 Unzip `forge.zip` into a directory of your choosing. We **highly** recommend placing the directory on an SSD as Forge uses a lot of file operations when building maps.
 
