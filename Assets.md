@@ -88,7 +88,7 @@ Forge supports generating uniform vertex colors for any `Tie` instance. Instance
 
 ### Collision
 
-`Ties` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Ties` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [[collision ID|Getting Started#collsion-types]].
+`Ties` may optionally have instanced collision. By default, when a level is imported, all collision is imported as a single static object. Instances such as `Ties` do not have any collision. You may enable an instanced collider, which will be generated from the rendered geometry with a default [[collision ID|Getting Started#collision-types]].
 
 ![tie-collision](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/65246c1d-0ecb-4d62-bbbe-6fe468a28328)
 > You may also override the default collider with a custom one using the `Instanced Collider Override` field in the inspector.
