@@ -2,7 +2,7 @@ Welcome to the Forge Documentation. Below is a table of contents to help you nav
 
 ## Table of Contents
 - [[Setup Guide|Setup Guide]]
-- [[Getting Started Using Forge|Getting Started]]
+- [[Getting Started using Forge|Getting Started]]
 - [[Assets|Assets]]
 
 ## Supported Titles for Export
