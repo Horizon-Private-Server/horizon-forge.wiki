@@ -136,9 +136,11 @@ Well that depends. Much of it could be unused. Much of it could be used as a wor
 #### Examples
 
 * Healthbox Moby (6898) has a field that indicates how long before it will respawn after being consumed. This field is stored in the `PVars` for each healthbox `moby`.
+
   ![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/4c251448-e009-42a1-ba73-2316b0ac523a)
 
 * Conquest Node Moby (8309) has multiple fields that are references to other `mobys`. These relationships are visualized in the editor with a line connecting them.
+
   ![image](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/0ad42c7c-29d6-45a3-89b5-a97ac7452df2)
 
 #### Editing
