@@ -1,0 +1,89 @@
+This page provides a step-by-step guide for setting up Forge on your machine.
+> NOTE: Forge is Windows only at the moment.
+
+## Table of Contents
+- [Dependencies](#dependencies)
+  - [Unity Editor](#1-unity-editor)
+  - [Blender](#2-blender)
+  - [.NET Core Runtime 3.1](#3-net-core-runtime-31)
+  - [Game ISOs](#4-ratchet-and-clank-isos)
+- [Setup](#setup)
+  - [Download Forge](#1-download-forge)
+  - [Open Forge in Unity](#2-open-the-project-in-unity)
+  - [Configure Forge](#3-configure-forge-settings)
+  - [Import Assets](#4-importing-assets)
+
+# Dependencies
+
+## 1. Unity Editor
+
+Horizon Forge runs inside of a specific version of the Unity Editor. To run Forge you must install the 2022.3.33f1 release of the Unity Editor.
+You can find the installer for it [here](https://unity.com/releases/editor/archive).
+
+Unity does require you to have an account and a personal license. It's free.
+
+## 2. Blender
+
+Forge relies on Blender for many 3D model related operations. Though there is some flexibility in terms of which versions of Blender are supported, it is recommended to stay up to date with the latest version. 
+
+You can find the installer for Blender [here](https://www.blender.org/download/). You may also install Blender through Steam, if convenient.
+
+> NOTE: There is a bug with Blender 4.1 that removes vertex colors from exported glb files. This breaks the rebuilding of the skymesh. This bug is fixed in 4.2.
+
+## 3. .NET Core Runtime 3.1
+
+An important piece of Forge runs on .NET Core 3.1. Please navigate [here](https://dotnet.microsoft.com/en-us/download/dotnet/3.1) and download the latest ".NET Runtime 3.1" x64 installer.
+
+![dotnetcore-installer-annotated](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/3bebe44e-836d-4cd0-9c61-525318a902a2)
+
+## 4. Ratchet and Clank ISOs
+
+An ISO for Ratchet: Deadlocked (NTSC) is required to make custom maps for Ratchet: Deadlocked (NTSC). The other ISOs are not required for Deadlocked, but are recommended for access to the full library of Ratchet and Clank assets.
+
+Creating custom maps for R&C3 (UYA) is not yet supported by Forge, but when it is, an ISO for both regions of the game (NTSC & PAL) will be required.
+
+The ISOs for each game can be ripped from your physical disk.
+
+# Setup
+
+## 1. Download Forge
+
+Navigate to the [releases tab](https://github.com/Horizon-Private-Server/horizon-forge-dl/releases/latest) and download the latest `forge.zip` and `tools-windows.zip`.
+
+Unzip `forge.zip` into a directory of your choosing. We **highly** recommend placing the directory on an SSD as Forge uses a lot of file operations when building maps.
+
+Once done, you should have a directory inside that looks like this:
+![setup-part0](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/43f0974b-5d6b-4242-9efa-bee73d2c71fb)
+
+
+Go ahead and unzip the `tools-windows.zip` directory into the one shown above. The result should be a newly created `tools` directory inside like so:
+![setup-part1](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/36477925-e0f8-4f2e-9098-a7d47ef69510)
+
+## 2. Open the project in Unity
+
+Either inside of Unity Hub or the Editor, open the newly created directory that contains the `Assets`, `Packages`, `ProjectSettings`, and `tools` directories. Let Unity import the project for the first time.
+
+![setup-part2](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/ab21f088-0568-4342-a6df-eb2cac09a0d9)
+
+## 3. Configure Forge Settings
+
+After the editor has loaded, you will be greeted with a first-time startup window asking you to complete a few things. Step 1 you should have already completed successfully. That's the [dependencies step](#dependencies) above.
+
+![setup-part3](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/7604ec56-8b8f-486e-bf75-8f52e19d2c15)
+
+The next step is to point forge to your "clean" unmodified copies of Going Commando (NTSC), Up Your Arsenal (NTSC), Ratchet and Clank 3 (PAL), and Deadlocked (NTSC).
+
+ISOs for both UYA (NTSC) and R&C3 (PAL) are only recommended if you plan on creating custom maps for those games in the future (when Forge supports them). If you only plan on creating maps for Deadlocked, then only one of UYA/R&C3 ISO is necessary for asset importing.
+> NOTE: Deadlocked must be the NTSC version. Gladiator is not supported.
+
+![setup-part4](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/ebabd5b8-d8c1-485c-9089-da01ac9c89a6)
+
+## 4. Importing Assets
+
+Once you've provided the path to each ISO, you may begin importing all assets into Forge for use later in your custom maps.
+
+Alternatively, you may choose to skip this step. Though we do not recommend you do.
+
+![setup-part5](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/adb76d30-3b53-4eff-9706-3ea7b179c88f)
+
+This process will take awhile. Once done you will be ready to begin making your first custom map. If you wish to learn more about how to do that, please refer to [the creating a new custom map guide](./GETTING_STARTED.md).
