@@ -19,6 +19,7 @@ Ratchet and Clank maps are composed of a variety of different assets. Assets can
     - [Other Properties](#other-properties)
   - [Mobys](#mobys)
     - [PVars](#pvars)
+      - [Examples](#examples)
     - [Other Properties](#other-properties-1)
   - [Sky](#sky)
     - [Editing](#editing-2)
