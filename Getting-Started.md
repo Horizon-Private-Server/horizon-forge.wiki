@@ -37,6 +37,7 @@ This guide will walk you through creating a brand new custom map.
     - [Static Collision](#static-collision)
     - [Instanced Collision](#instanced-collision)
       - [Instanced Tie/Shrub Collision](#instanced-tieshrub-collision)
+      - [Overriding Default Collision IDs](#overriding-default-collision-ids)
       - [Instanced Primitive Collision](#instanced-primitive-collision)
   - [Occlusion](#occlusion)
     - [Defining Octants](#defining-octants)
@@ -405,6 +406,12 @@ We could open the static collision inside of Blender and manually add this objec
 > NOTE: Be mindful of how many triangles exist in a 4x4x4 cube. If there are too many triangles the collision will either fail to build or there will be holes in game.
 
 ![collision-instanced-collider](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/35240ea0-5179-447b-88bb-00b586dbfbe5)
+
+#### Overriding Default Collision IDs
+
+By default all auto-generated colliders will have the [collision ID](#collision-types) `2F` (walkable surface w/ levelsound0). You may wish to make some instances unwalkable, or maybe magnet walls. To do this, you may change the `Collider ID Overrides` per material to a new collision ID of your choice:
+
+![Unity_2024-06-29_12-51-59](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/e2724b07-5e60-468d-a0ed-a4fec185be46)
 
 #### Instanced Primitive Collision
 
