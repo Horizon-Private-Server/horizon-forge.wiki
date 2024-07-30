@@ -20,6 +20,8 @@ This page provides a step-by-step guide for setting up Forge on your machine.
 Horizon Forge runs inside of a specific version of the Unity Editor. To run Forge you must install the 2022.3.33f1 release of the Unity Editor.
 You can find the installer for it [here](https://unity.com/releases/editor/archive).
 
+You may also download the [Unity Hub](https://unity.com/download) to help manage different projects and editor installations.
+
 Unity does require you to have an account and a personal license. It's free.
 
 ## 2. Blender
