@@ -422,6 +422,15 @@ There may be times where you want to use primitive shapes to create invisible wa
 
 https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/17a69b3e-b202-4b99-aab5-b88036bb744b
 
+## Unity Terrain to Tfrags
+
+You may create Unity terrains and have them be converted automatically into tfrags. The output will never look quite the same as the original Unity terrain so it is good to regularly check the generated tfrags.
+
+Follow this tutorial on how to create a new Terrain in Unity: [![YT Vid](https://img.youtube.com/vi/smnLYvF40s4/0.jpg)](https://www.youtube.com/watch?v=smnLYvF40s4&t=67)
+
+Make sure that you place the Terrain Data in the Create terrain tool in your map folder. Then add a `Unity Terrain To Tfrags` component to the newly added Terrain object in the Hierarchy.
+
+> NOTE: There is a hard limit of only 4 terrain layers per terrain. Anything more will be ignored by the converter.
 
 ## Occlusion
 
