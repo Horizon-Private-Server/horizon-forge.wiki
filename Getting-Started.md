@@ -49,6 +49,9 @@ This guide will walk you through creating a brand new custom map.
 - [Exporting](#exporting)
   - [Configuration](#configuration)
   - [Building](#building)
+    - [Build Window](#build-window)
+      - [Rebuild Section](#rebuild-section)
+      - [Pack Section](#pack-section)
     - [Build Folders](#build-folders)
     - [DZO](#dzo)
       - [Configuration](#configuration-1)
@@ -524,6 +527,42 @@ Inspecting the `Map` GameObject's `MapConfig` component, you will see a few conf
 ## Building
 
 To build, simple use the top menubar and navigate to `Forge > Builder > Rebuild`. This will rebuild the entire level and place the generated map files in the map's build folder. You can open the map's build folder by selecting the `Map` GameObject and clicking the `Open Build Folder` at the bottom of the `MapConfig` component in the inspector.
+
+### Build Window
+
+In many cases, you won't need to rebuild the entire map. Some rebuild stages take awhile and can slow you down. The Build Window allows you to choose what is rebuilt, speeding up the iteration process.
+
+![image](https://github.com/user-attachments/assets/f02c0ef7-d3a8-49f7-a4f3-13cadcafcb26)
+
+#### Rebuild Section
+
+Below outlines what each toggle in the Rebuild section does. The cost is the relative amount of time to rebuild, where 🟢 is low cost, 🟡 is medium cost, and 🔴 is high cost.
+
+The Pack column represents the Pack toggle(s) that must be checked for the rebuilt data to be packed into the final map files.
+
+| Option | Description | Cost | Pack |
+|--------|-------------|------|------|
+| Collision | Exports the DZO collision and packs it into the game's static collision file format. | 🟡 | Assets, Level WAD |
+| Cuboids/Splines/Areas/Cameras/Ambient Sounds | Exports the miscellaneous gameplay data. | 🟢 | Gameplay WAD |
+| DZO | Exports the DZO version of the map to the output build folder. | 🟢 | |
+| Mobys | Rebuilds the moby assets and moby instances. | 🟡 | Assets, Gameplay WAD, Level WAD |
+| Shrubs | Rebuilds the shrub assets and shrub instances. | 🟡 | Assets, World Instances, Gameplay WAD, Level WAD |
+| Tfrags | Rebuilds the tfrag assets. | 🟡 | Assets, Level WAD |
+| Ties | Rebuilds the tie assets and tie instances. | 🟡 | Assets, World Instances, Gameplay WAD, Level WAD |
+| World Lighting | Rebuilds the world lighting data. | 🟢 | Gameplay WAD |
+
+#### Pack Section
+
+Below outlines what each toggle in the Pack section does. The cost is the relative amount of time to pack, where 🟢 is low cost, 🟡 is medium cost, and 🔴 is high cost.
+
+| Option | Description | Cost | Pack |
+|--------|-------------|------|------|
+| Assets | Packs the built assets (moby, tie, shrub, tfrag, more). | 🟡 | Level WAD |
+| World Instances | Packs the built world instance (tie + occlusion, shrub + occlusion, more). | 🟡 | Level WAD (DL), Gameplay WAD (UYA) |
+| Occlusion | Compresses and packs the built occlusion. | 🔴 | Assets, World Instances, Level WAD, Gameplay WAD |
+| Level WAD | Packs all relevant data into the final level wad. | 🟡 | |
+| Gameplay WAD | UYA/R&3 Only. Packs gameplay and world instance data into final world wad. | 🟡 | |
+| Sound WAD | Packs all sounds into final sound wad. | 🟡 | |
 
 ### Build Folders
 
