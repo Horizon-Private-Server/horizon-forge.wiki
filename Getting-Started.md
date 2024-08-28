@@ -32,6 +32,7 @@ This guide will walk you through creating a brand new custom map.
     - [Death Plane](#death-plane)
   - [Creating the Loading Screen Image](#creating-the-loading-screen-image)
   - [Creating the Minimap Image](#creating-the-minimap-image)
+  - [Unity Terrain To Tfrags (Custom Terrain)](#unity-terrain-to-tfrags)
   - [Collision](#collision)
     - [Collision Types](#collision-types)
     - [Static Collision](#static-collision)
@@ -39,7 +40,6 @@ This guide will walk you through creating a brand new custom map.
       - [Instanced Tie/Shrub Collision](#instanced-tieshrub-collision)
       - [Overriding Default Collision IDs](#overriding-default-collision-ids)
       - [Instanced Primitive Collision](#instanced-primitive-collision)
-  - [Unity Terrain To Tfrags (Custom Terrain)](#unity-terrain-to-tfrags)
   - [Occlusion](#occlusion)
     - [Defining Octants](#defining-octants)
       - [Imported Octants](#imported-octants)
@@ -317,6 +317,25 @@ https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/44fe6922-
 ### todo
 
 
+## Unity Terrain to Tfrags
+
+You may create Unity terrains and have them be converted automatically into tfrags. The output will never look quite the same as the original Unity terrain so it is good to regularly check the generated tfrags.
+
+Follow this tutorial on how to create a new Terrain in Unity:
+
+[![YT Vid](https://img.youtube.com/vi/smnLYvF40s4/0.jpg)](https://www.youtube.com/watch?v=smnLYvF40s4&t=67)
+
+Make sure that you select your map folder as the TerrainData folder in the Terrain Toolbox window.
+
+![image](https://github.com/user-attachments/assets/58e7bfc7-592b-44ff-abaf-b331b8a4ce20)
+
+Then add a `Unity Terrain To Tfrags` component to the newly added Terrain object in the Hierarchy.
+
+![Unity_2024-08-28_08-39-15](https://github.com/user-attachments/assets/b025ebca-bc5e-44b2-8283-46e4427defa8)
+
+
+> NOTE: There is a hard limit of only 4 terrain layers per terrain. Anything more will be ignored by the converter.
+
 ## Collision
 
 Forge supports a combination of "Instanced" collision and "Static" collision. Ultimately, when building, these two types of collision are baked into a single file. However their distinction in Forge is particularly useful for mapmaking.
@@ -422,25 +441,6 @@ By default all auto-generated colliders will have the [collision ID](#collision-
 There may be times where you want to use primitive shapes to create invisible walls or less dense collision in otherwise triangle-dense areas. 
 
 https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/17a69b3e-b202-4b99-aab5-b88036bb744b
-
-## Unity Terrain to Tfrags
-
-You may create Unity terrains and have them be converted automatically into tfrags. The output will never look quite the same as the original Unity terrain so it is good to regularly check the generated tfrags.
-
-Follow this tutorial on how to create a new Terrain in Unity:
-
-[![YT Vid](https://img.youtube.com/vi/smnLYvF40s4/0.jpg)](https://www.youtube.com/watch?v=smnLYvF40s4&t=67)
-
-Make sure that you select your map folder as the TerrainData folder in the Terrain Toolbox window.
-
-![image](https://github.com/user-attachments/assets/58e7bfc7-592b-44ff-abaf-b331b8a4ce20)
-
-Then add a `Unity Terrain To Tfrags` component to the newly added Terrain object in the Hierarchy.
-
-![Unity_2024-08-28_08-39-15](https://github.com/user-attachments/assets/b025ebca-bc5e-44b2-8283-46e4427defa8)
-
-
-> NOTE: There is a hard limit of only 4 terrain layers per terrain. Anything more will be ignored by the converter.
 
 ## Occlusion
 
