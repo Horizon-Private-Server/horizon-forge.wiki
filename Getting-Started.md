@@ -39,6 +39,7 @@ This guide will walk you through creating a brand new custom map.
       - [Instanced Tie/Shrub Collision](#instanced-tieshrub-collision)
       - [Overriding Default Collision IDs](#overriding-default-collision-ids)
       - [Instanced Primitive Collision](#instanced-primitive-collision)
+  - [Unity Terrain To Tfrags (Custom Terrain)](#unity-terrain-to-tfrags)
   - [Occlusion](#occlusion)
     - [Defining Octants](#defining-octants)
       - [Imported Octants](#imported-octants)
