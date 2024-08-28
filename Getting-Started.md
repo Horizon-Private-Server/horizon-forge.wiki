@@ -427,9 +427,18 @@ https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/17a69b3e-
 
 You may create Unity terrains and have them be converted automatically into tfrags. The output will never look quite the same as the original Unity terrain so it is good to regularly check the generated tfrags.
 
-Follow this tutorial on how to create a new Terrain in Unity: [![YT Vid](https://img.youtube.com/vi/smnLYvF40s4/0.jpg)](https://www.youtube.com/watch?v=smnLYvF40s4&t=67)
+Follow this tutorial on how to create a new Terrain in Unity:
 
-Make sure that you place the Terrain Data in the Create terrain tool in your map folder. Then add a `Unity Terrain To Tfrags` component to the newly added Terrain object in the Hierarchy.
+[![YT Vid](https://img.youtube.com/vi/smnLYvF40s4/0.jpg)](https://www.youtube.com/watch?v=smnLYvF40s4&t=67)
+
+Make sure that you select your map folder as the TerrainData folder in the Terrain Toolbox window.
+
+![image](https://github.com/user-attachments/assets/58e7bfc7-592b-44ff-abaf-b331b8a4ce20)
+
+Then add a `Unity Terrain To Tfrags` component to the newly added Terrain object in the Hierarchy.
+
+![Unity_2024-08-28_08-39-15](https://github.com/user-attachments/assets/b025ebca-bc5e-44b2-8283-46e4427defa8)
+
 
 > NOTE: There is a hard limit of only 4 terrain layers per terrain. Anything more will be ignored by the converter.
 
