@@ -40,9 +40,15 @@ An important piece of Forge runs on .NET Core 3.1. Please navigate [here](https:
 
 ## 4. Ratchet and Clank ISOs
 
-An ISO for Ratchet: Deadlocked (NTSC) is required to make custom maps for Ratchet: Deadlocked (NTSC). The other ISOs are not required for Deadlocked, but are recommended for access to the full library of Ratchet and Clank assets.
+Required ISOs
+| Target Game   | Going Commando ISO  | UYA NTSC ISO | R&C3 PAL ISO | DEADLOCKED ISO |
+| ------------- |:-------------------:|:------------:|:------------:|:--------------:|
+| Ratchet and Clank 3/UYA | ❌ | ✅ | ✅ | ❌ |
+| Ratchet: Deadlocked | ❌ | ❌ | ❌ | ✅ |
 
-Creating custom maps for R&C3 (UYA) is not yet supported by Forge, but when it is, an ISO for both regions of the game (NTSC & PAL) will be required.
+You must provide an ISO of the respective game you wish to make maps for. For R&C3/UYA you must provide an ISO for both versions of the game.
+
+It's recommended that you provide an ISO for all games (GC, UYA, DL) so that you can extract the full library of assets to use in your custom maps.
 
 The ISOs for each game can be ripped from your physical disk.
 
@@ -75,7 +81,7 @@ After the editor has loaded, you will be greeted with a first-time startup windo
 
 The next step is to point forge to your "clean" unmodified copies of Going Commando (NTSC), Up Your Arsenal (NTSC), Ratchet and Clank 3 (PAL), and Deadlocked (NTSC).
 
-ISOs for both UYA (NTSC) and R&C3 (PAL) are only recommended if you plan on creating custom maps for those games in the future (when Forge supports them). If you only plan on creating maps for Deadlocked, then only one of UYA/R&C3 ISO is necessary for asset importing.
+ISOs for both UYA (NTSC) and R&C3 (PAL) are only recommended if you plan on creating custom maps for those games. If you only plan on creating maps for Deadlocked, then only one of UYA/R&C3 ISO is necessary for asset importing.
 > NOTE: Deadlocked must be the NTSC version. Gladiator is not supported.
 
 ![setup-part4](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/ebabd5b8-d8c1-485c-9089-da01ac9c89a6)
