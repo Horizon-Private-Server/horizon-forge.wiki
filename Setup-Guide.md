@@ -5,8 +5,9 @@ This page provides a step-by-step guide for setting up Forge on your machine.
 - [Dependencies](#dependencies)
   - [Unity Editor](#1-unity-editor)
   - [Blender](#2-blender)
-  - [.NET Core Runtime 3.1](#3-net-core-runtime-31)
-  - [Game ISOs](#4-ratchet-and-clank-isos)
+  - [Git](#3-git)
+  - [.NET Core Runtime 3.1](#4-net-core-runtime-31)
+  - [Game ISOs](#5-ratchet-and-clank-isos)
 - [Setup](#setup)
   - [Download Forge](#1-download-forge)
   - [Open Forge in Unity](#2-open-the-project-in-unity)
@@ -32,13 +33,19 @@ You can find the installer for Blender [here](https://www.blender.org/download/)
 
 > NOTE: There is a bug with Blender 4.1 that removes vertex colors from exported glb files. This breaks the rebuilding of the skymesh. This bug is fixed in 4.2.
 
-## 3. .NET Core Desktop Runtime 3.1
+## 3. Git
+
+Git is required for Forge to manage some of its dependencies. Please install on your source machine (may require a reboot).
+
+If on Windows please use this installer: [Git for Windows](https://gitforwindows.org/).
+
+## 4. .NET Core Desktop Runtime 3.1
 
 An important piece of Forge runs on .NET Core 3.1. Please navigate [here](https://dotnet.microsoft.com/en-us/download/dotnet/3.1) and download the latest ".NET Desktop Runtime 3.1" x64 installer.
 
 ![chrome_2024-06-21_14-35-24](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/94420f78-29cf-47fc-9d0d-64c698a0c1e6)
 
-## 4. Ratchet and Clank ISOs
+## 5. Ratchet and Clank ISOs
 
 Required ISOs
 | Target Game   | Going Commando ISO  | UYA NTSC ISO | R&C3 PAL ISO | DEADLOCKED ISO |
