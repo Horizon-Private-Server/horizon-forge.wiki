@@ -35,9 +35,9 @@ You can find the installer for Blender [here](https://www.blender.org/download/)
 
 ## 3. Git
 
-Git is required for Forge to manage some of its dependencies. Please install on your source machine (may require a reboot).
+Git is required for Forge to manage some of its dependencies.
 
-If on Windows please use this installer: [Git for Windows](https://gitforwindows.org/).
+If on Windows please use this installer: [Git for Windows](https://gitforwindows.org/). After installation a reboot is required.
 
 ## 4. .NET Core Desktop Runtime 3.1
 
