@@ -1,4 +1,6 @@
-Welcome to the Forge Documentation. Below is a table of contents to help you navigate the docs. If there are any incomplete sections or missing docs, please open a new issue with your requested changes/additions. We also accept PRs :).
+Welcome to the documentation for Forge, a custom map editor for use on the supported titles listed below. 
+
+Below is a table of contents to help you navigate the docs. If there are any incomplete sections or missing docs, please open a new issue with your requested changes/additions. We also accept PRs :).
 
 ## Table of Contents
 - [[Setup Guide|Setup Guide]]
