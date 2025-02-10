@@ -1,1 +1,1 @@
-2/10/25: Under construction!
+2/10/25: Under construction! This page will have tips and perspective from DeathBySnowman and others who have made custom maps using Forge, but who are not part of the Forge development team.
