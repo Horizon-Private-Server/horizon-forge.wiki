@@ -12,7 +12,7 @@ Below is a table of contents to help you navigate the docs. If there are any inc
 Includes games that Forge can export custom maps to.
 
 - Ratchet: Deadlocked [NTSC] (Multiplayer)
-- Ratchet and Clank Up: Your Arsenal [NTSC] (Multiplayer)
+- Ratchet and Clank: Up Your Arsenal [NTSC] (Multiplayer)
 - Ratchet and Clank 3 [PAL] (Multiplayer)
 
 ## Supported Titles for Import
