@@ -4,6 +4,7 @@ Welcome to the Forge Documentation. Below is a table of contents to help you nav
 - [[Setup Guide|Setup Guide]]
 - [[Getting Started using Forge|Getting Started]]
 - [[Assets|Assets]]
+- [[End User Perspective|End User Perspective]]
 
 ## Supported Titles for Export
 Includes games that Forge can export custom maps to.
