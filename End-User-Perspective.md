@@ -34,7 +34,7 @@ This is the general workflow for making a custom map.
 8. Move only the base multiplayer map Cuboids 0 and 1 (blue and red base spawns) to the singleplayer map terrain.
 9. Make sure that the death plane (accessible in the parent Map object) is below the playing area of the map - otherwise there will be intermittent random deaths during testing.
 10. Edit the terrain. Build/patch and test occasionally. When complete, test on PS2.
-11. Move Mobys, Cuboids, and Splines from the base multiplayer map to the singleplayer map terrain. Build/patch and test OFTEN. Test on PS2 periodically.
+11. Move Mobys, Cuboids, Splines, and Cameras from the base multiplayer map to the singleplayer map terrain. Build/patch and test OFTEN. Test on PS2 periodically.
 12. If possible, disable unused Mobys/Cuboids/Splines from the base multiplayer map. This can include any `Unknown (Node Related)` Mobys, whose purpose is currently unknown even by Forge's developers. Build/patch and test immediately on both PS2 and emulator. NOTE: If you can't remove some items, just place them outside of the reachable/visible terrain on the map.
 13. Iron out collision issues. Build/patch and test.
 14. Bake the occlusion. Build/patch and test.
@@ -51,9 +51,60 @@ Besides TLB misses, a couple of other things to look out for:
 - `.wad` file size: This must be less than about 15 MB. If your `.wad` file is too large, the PCSX2 log window will output a "Trap exception at 0x00469eb8" error, and the map will not load.
 - `.sound` file size: This must be less than about 1900 KB. If your `.sound` file is too large, sound effects like jumping/shooting/etc. will not play correctly in game. Singleplayer map Mobys can have sound attached to them, which increase the `.sound` file size even when those sounds don't work in-game.
 
+## Collision
+Some notes specific to collision!
+- Look at the "Collision Results Visualizer" section at the bottom of the hierarchy to see where there are collision issues. This refreshes each time the map is built.
+- Singleplayer collision will still work IF left at the imported location (It APPEARS to move when you move the object in Forge, but does NOT build that way). It can be reused, but might need to be cleaned up in some places (e.g. for Starship, the collision was incomplete in a couple of spots in the area that you hover across in the transport and can't walk around in the single player game).
+- You can use instanced primitive collision planes where needed, BUT these need to be under the "Collision" header in the hierarchy to be recognized. When possible, use Quads (instead of Planes or other geometry) for minimum file size.
+- If any collision shows up as RED in forge, there is too much collision already in the area (as of the last collision bake) so the new collision won't be added. Otherwise, the color in Forge corresponds to the material ID chosen.
+- You can use Instanced Colliders to add collision to ties and shrubs. For singleplayer maps, you can try to use this to add collision back to selected Ties to patch any holes - BUT this could also lead there to be too much collision in an area, so don't just do it carelessly. In general, if the terrain is simple (like the platforms in the VR Arena on Starship) it is preferential to add Quads for the collision instead of relying on Instanced Colliders.
+- You can add an Instanced Mesh Collider property to Tfrags by using the "Add Component" button in the Inspector window.
+- You can re-add the Instanced Mesh Collider to Tfrags to re-generate the collision, but the Tfrags don't have consistent face orientation so you have to fiddle with the Recalculate Normals to get it right.
+- If necessary, you can open imported collision in Blender to edit it in detail. You can do this by finding your base map folder in the Maps section of the Project browser, right-clicking on the collision and selecting Open.
+- Ah, Blender. I am used to 3D CAD software but that might have actually put me at a disadvantage here because Blender's controls seemed completely different. I found it to be really difficult to do simple tasks like panning and rotating the model. After a fair amount of frustration I figured out the following:
+  - You can hold down your mouse's scroll wheel to rotate.
+  - You can click the hand button on the right side of the window, and then drag (KEEPING THE CURSOR STILL ON TOP OF THE HAND BUTTON) to pan the model.
+  - I did not find a way to show a cross-section view of the collision model, which would have been very helpful. I considered buying [this add-on](https://blendermarket.com/products/section-view-plane) to be able to section the model, but ended up getting by without it.
+
+## Occlusion
+Less notes about this. It was just as complicated as the Collision, but the main written guide covered most of the stuff I ran into. Even if your map is a singleplayer map that had occlusion imported, it will likely be worth it to re-define the octants instead of trying to use the imported ones.
+
+Beyond that, the only major issue with the Starship occlusion was with the partially transparent Ties used in the VR Arena. In order to do those, I had to:
+- Define occlusion octants all the way through to the outermost Ties, and...
+- Change the layer of the inner two Ties at the top of the Inspection window to either "TransparentFX" (the one that worked for Starship), or "Ignore Raycast".
+
+## Cameras
+The cameras are a bit odd. The base multiplayer map will import with multiple Camera objects. Of these, only Camera 0 is relevant to us (Cameras 1-X have an unknown purpose). Camera O controls the "Waiting for Players" spinning views. In order to decipher which Cuboids (NOT Cameras) are used to define these views:
+1. View the PVars for Camera 0 in the Inspector window.
+2. Change the `1, 2, 4, 8` option to "4" and the `H, D, F` option to "D".
+3. The result will be a human-readable table of PVars. The numbers that are not huge, not 0, and not 5 (again for unknown reasons) correspond to the Cuboid numbers of the "Waiting for Players" cameras. These Cuboids can then be moved around to set up the cameras.
+
+## Texture Modification
+Custom visuals can be added to custom maps by modifying the textures of existing assets. Find the Tie or Shrub that should be edited in the Project area, right-click on one of the textures, and select "Show in Explorer" to locate that texture in File Explorer. It can then be opened in your favorite image editor software.
+
+As the main guide says, you should use an image editor that supports the alpha channel. One such editor for this is Krita. Microsoft Paint can also be used for simple edits.
+
+There are some limitations when it comes to editing textures.
+- The texture files should always remain the same size (usually 128x128 pixels or smaller) and aspect ratio.
+- If pasting in an image from outside of Forge (i.e. the Internet), change the opacity (alpha channel) to 50%. This is because the 50% actually corresponds to a 100% opaque object in game, so having the opacity at anything above 50% will result in bloom.
+- When testing, the images can appear pixelated or have some seemingly random colors missing. This is likely because too many overall colors are in use. To avoid this, the image can be simplified to use fewer colors (a number like 16 is recommended). If you don't know how to do this in your favorite image editing software, online tools like [this](https://onlinetools.com/image/simplify-image-colors) can help.
+
 ## Random
 Other random stuff that didn't fit anywhere else.
 - In the Level Importer window, all levels have a "Core Level" but some also have other "Chunks". The rule of thumb here is that if the level has you teleport to other places without a loading screen, then that is likely to be a different "chunk".
 - All collision must be in the positive quadrant (meaning that X, Y, and Z position coordinates are all positive). Also, all Moby positions must be between 0 and 1023 on all axes. Most base multiplayer maps are built in the 200s-500s on each axis. In general, custom maps should be built on top of either the base multiplayer map, or the imported singleplayer map.
 - There is no "oomph" factor for jump pads. You can set the destination cuboid far above/behind the actual target spot to try to compensate, but there is a maximum height restriction regardless. For Starship Phoenix, I learned this the hard way as those jump pads are maxed out on the height. The HORIZONTAL distance traveled can be large, but not the vertical distance. Keep this in mind when designing new custom maps.
+- There is no super quick way to move a node. In general, each of the pieces have to be manually selected and moved. These pieces include:
+  - Node Tie
+  - Node Moby
+  - Bolt Crank Moby
+  - Node Turret Mobys
+  - Node Spawn Cuboid
+  - Node Camera Cuboid
+  - (If applicable) Trooper Mobys
+  - (If applicable) Trooper Splines
+  - (If applicable) Vehicle Mobys
+  - (If applicable) Vehicle Pad Ties
+  - (If applicable) Anti-vehicle barrier Moby
+  - (If applicable) Weapon crates that are tied to the node
 - When dealing with frame lag during testing, enable the Debug setting in the patch menu and look at the EE and GS values during the laggy moments. If the EE is above 8ms, there are likely too many Mobys being activated/some other issue with Mobys. If the GS is consistently above 10 ms, then there are occlusion issues.
