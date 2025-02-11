@@ -3,7 +3,7 @@
 This page contains tips and perspective from community members who have made custom maps using Forge, but who are not part of the Forge development team.
 
 # DeathBySnowman
-This section was written by DeathBySnowman, after creating my first custom map (Starship Phoenix).
+This section was written by DeathBySnowman, after creating my first custom map (Starship Phoenix). Some of the specific notes below might only apply for UYA/R&C 3. But a lot of it should apply for Deadlocked as well.
 
 ## Context
 I'm not a developer, and have no experience with video game design of any kind. However, I'm an engineer and that "mindset" definitely helped me continue to forge ahead (pun intended) and put in the time and effort needed to complete Starship.
