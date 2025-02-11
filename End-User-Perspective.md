@@ -63,9 +63,9 @@ Some notes specific to collision!
 - You can re-add the Instanced Mesh Collider to Tfrags to re-generate the collision, but the Tfrags don't have consistent face orientation so you have to fiddle with the Recalculate Normals to get it right.
 - If necessary, you can open imported collision in Blender to edit it in detail. You can do this by finding your base map folder in the Maps section of the Project browser, right-clicking on the collision and selecting Open.
 - Ah, Blender. I am used to 3D CAD software but that might have actually put me at a disadvantage here because Blender's controls seemed completely different. I found it to be really difficult to do simple tasks like panning and rotating the model. After a fair amount of frustration I figured out the following:
-  - You can hold down your mouse's scroll wheel to rotate.
-  - You can click the hand button on the right side of the window, and then drag (KEEPING THE CURSOR STILL ON TOP OF THE HAND BUTTON) to pan the model.
-  - I did not find a way to show a cross-section view of the collision model, which would have been very helpful. I considered buying [this add-on](https://blendermarket.com/products/section-view-plane) to be able to section the model, but ended up getting by without it.
+  - You can hold down your mouse's scroll wheel to rotate. EDIT per Dan: If you enable Emulate Mouse Button 3 in the preferences, you can hold Alt to rotate instead of the scroll wheel.
+  - You can click the hand button on the right side of the window, and then drag (KEEPING THE CURSOR STILL ON TOP OF THE HAND BUTTON) to pan the model. EDIT per Dan: You can pan by holding Shift and I think Alt/Mouse wheel and then clicking to pan.
+  - I did not find a way to show a cross-section view of the collision model, which would have been very helpful. I considered buying [this add-on](https://blendermarket.com/products/section-view-plane) to be able to section the model, but ended up getting by without it. EDIT per Dan: You can use Alt + B to select a perspective box to render. This is similar to a cross section. It’s hard to explain but if you play around with it you’ll figure out how to use it effectively. I think you gotta hit Alt + B again to remove the view lock.
 
 ## Occlusion
 I have fewer notes about Occlusion, as the main written guide covered most of the stuff I ran into. Even if your map is a singleplayer map that had occlusion imported, it will likely be worth it to re-define the octants instead of trying to use the imported ones.
@@ -95,7 +95,7 @@ Other random stuff that didn't fit anywhere else.
 - In the Level Importer window, all levels have a "Core Level" but some also have other "Chunks". The rule of thumb here is that if the level has you teleport to other places without a loading screen, then that is likely to be a different "chunk".
 - All collision must be in the positive quadrant (meaning that X, Y, and Z position coordinates are all positive). Also, all Moby positions must be between 0 and 1023 on all axes. Most base multiplayer maps are built in the 200s-500s on each axis. In general, custom maps should be built on top of either the base multiplayer map, or the imported singleplayer map.
 - There is no "oomph" factor for jump pads. You can set the destination cuboid far above/behind the actual target spot to try to compensate, but there is a maximum height restriction regardless. For Starship Phoenix, I learned this the hard way as those jump pads are maxed out on the height. The HORIZONTAL distance traveled can be large, but not the vertical distance. Keep this in mind when designing new custom maps.
-- There is no super quick way to move a node. In general, each of the pieces have to be manually selected and moved. These pieces include:
+- There is no super quick way to move a node. You can select the node Moby and then use the "Select Child Mobys" option in the inspector to select all of the Mobys. However - other objects will still have to be manually selected, and each item will likely need to be positioned carefully on the new map terrain. For reference, the different objects associated with a node include:
   - Node Tie
   - Node Moby
   - Bolt Crank Moby
