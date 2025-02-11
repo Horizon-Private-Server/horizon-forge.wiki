@@ -46,7 +46,7 @@ About that testing.
 
 While you're making the map, most testing will take place on emulator using Local Play on the patched/modded ISO. Besides playability, the main thing to look for is TLB misses in the PCSX2 log window (enabled from the Tools menu). As a rule of thumb, TLB misses on PCSX2 correlate with blue screens on PS2 (although the reality is slightly more complicated than that).
 
-Periodically, you should also test on the UNmodded ISO online with PCSX2 (TLB misses can occur online that didn't occur in local play), and on PS2. If there are TLB misses on PCSX2, there will definitely be blue screens on PS2. You can change the name of your map (accessible in the parent Map object) to something like "TEST" if you wish to keep the actual identity of your map a secret.
+Periodically, you should also test on the UNmodded ISO online with PCSX2 (TLB misses can occur online that didn't occur in local play), and on PS2. If there are TLB misses on PCSX2, there will definitely be blue screens on PS2. You can change the name of your map (accessible in the parent Map object) to something like "TEST" if you wish to keep the actual identity of your map a secret during testing.
 
 Besides TLB misses, a couple of other things to look out for:
 - `.wad` file size: This must be less than about 15 MB. If your `.wad` file is too large, the PCSX2 log window will output a "Trap exception at 0x00469eb8" error, and the map will not load.
