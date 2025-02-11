@@ -88,7 +88,7 @@ Custom visuals can be added to custom maps by modifying the textures of existing
 As the main guide says, you should use an image editor that supports the alpha channel. One such editor for this is Krita. Microsoft Paint can also be used for simple edits.
 
 There are some limitations when it comes to editing textures.
-- The texture files should always remain the same size (usually 128x128 pixels or smaller) and aspect ratio.
+- The texture files should always remain the same dimensions (usually 128x128 pixels or smaller) and aspect ratio.
 - If pasting in an image from outside of Forge (i.e. the Internet), change the opacity (alpha channel) to 50%. This is because the 50% actually corresponds to a 100% opaque object in game, so having the opacity at anything above 50% will result in bloom.
 - When testing, the images can appear pixelated or have some seemingly random colors missing. This is likely because too many overall colors are in use. To avoid this, the image can be simplified to use fewer colors (a number like 16 is recommended). If you don't know how to do this in your favorite image editing software, online tools like [this](https://onlinetools.com/image/simplify-image-colors) can help.
 
