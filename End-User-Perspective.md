@@ -70,7 +70,7 @@ Some notes specific to collision!
   - I did not find a way to show a cross-section view of the collision model, which would have been very helpful. I considered buying [this add-on](https://blendermarket.com/products/section-view-plane) to be able to section the model, but ended up getting by without it.
 
 ## Occlusion
-Less notes about this. It was just as complicated as the Collision, but the main written guide covered most of the stuff I ran into. Even if your map is a singleplayer map that had occlusion imported, it will likely be worth it to re-define the octants instead of trying to use the imported ones.
+I have fewer notes about Occlusion, as the main written guide covered most of the stuff I ran into. Even if your map is a singleplayer map that had occlusion imported, it will likely be worth it to re-define the octants instead of trying to use the imported ones.
 
 Beyond that, the only major issue with the Starship occlusion was with the partially transparent Ties used in the VR Arena. In order to do those, I had to:
 - Define occlusion octants all the way through to the outermost Ties, and...
