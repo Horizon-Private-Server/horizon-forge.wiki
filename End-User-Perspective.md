@@ -77,7 +77,7 @@ Beyond that, the only major issue with the Starship occlusion was with the parti
 - Change the layer of the inner two Ties at the top of the Inspection window to either "TransparentFX" (the one that worked for Starship), or "Ignore Raycast".
 
 ## Cameras
-The cameras are a bit odd. The base multiplayer map will import with multiple Camera objects. Of these, only Camera 0 is relevant to us (Cameras 1-X have an unknown purpose). Camera O controls the "Waiting for Players" spinning views. In order to decipher which Cuboids (NOT Cameras) are used to define these views:
+The cameras are a bit odd. The base multiplayer map will import with multiple Camera objects. Of these, only Camera 0 is relevant to us (Cameras 1-X have an unknown purpose). Camera 0 controls the "Waiting for Players" spinning views. In order to decipher which Cuboids (NOT Cameras) are used to define these views:
 1. View the PVars for Camera 0 in the Inspector window.
 2. Change the `1, 2, 4, 8` option to "4" and the `H, D, F` option to "D".
 3. The result will be a human-readable table of PVars. The numbers that are not huge, not 0, and not 5 (again for unknown reasons) correspond to the Cuboid numbers of the "Waiting for Players" cameras. These Cuboids can then be moved around to set up the cameras.
