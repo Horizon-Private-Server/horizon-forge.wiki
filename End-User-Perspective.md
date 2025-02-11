@@ -3,7 +3,7 @@
 This page contains tips and perspective from community members who have made custom maps using Forge, but who are not part of the Forge development team.
 
 # DeathBySnowman
-This section is written by DeathBySnowman, after creating my first custom map (Starship Phoenix).
+This section was written by DeathBySnowman, after creating my first custom map (Starship Phoenix).
 
 ## Context
 I'm not a developer, and have no experience with video game design of any kind. However, I'm an engineer and that "mindset" definitely helped me continue to forge ahead (pun intended) and put in the time and effort needed to complete Starship.
@@ -16,4 +16,28 @@ Still here? Here are some notes that I compiled from trial and error, and asking
 
 ## General
 These are general tips for using Forge.
-- The hierarchy is only for organization. For the most part, it does not matter what order/subfolder the different items fall in. A couple of exceptions to this: 
+- The hierarchy is only for organization. For the most part, objects can be renamed/moved at will and it does not matter what order/subfolder the different objects fall in. HOWEVER, a couple of exceptions to this: 1) Any collision objects (instanced primitive collision quads, etc.) must be children of the `collision` object and 2) The "Multiplayer Config" Moby and any Mobys that import above that in the hierarchy from your base multiplayer map, should not be renamed/moved/disabled/deleted.
+- It is very useful to create groups (or "empty parents") of objects in the hierarchy. These groups can then be moved or duplicated, or have properties applied to them as a single object. Some examples of where I used this on Starship include "tiling" the floor/wall/ceiling in the VR Arena, shifting the entire arena downward when I realized the jump pads didn't have enough "oomph", and applying minimap colors. You can select the objects in the hierarchy and then type Ctrl + Shift + G to make a group/"empty parent".
+- Another very useful tool in Forge is being able to disable objects (or entire groups of objects, see last bullet point). The advantage of doing this is to remove objects from the map temporarily, without deleting them entirely. To disable or "suppress" the objects, click on the object and then un-check the box at the top of the "Inspector" sidebar.
+- Be very careful with the following types of objects 1) Mobys from the base multiplayer map 2) Cuboids from the base multiplayer map 3) Splines from the base multiplayer map and 4) Ties from the base multiplayer map that have a group ID of something other than -1 (property in the Inspector window). Disabling any of these types of objects might cause blue screens on PS2/TLB misses on PCSX2.
+
+## Workflow
+This is the general workflow for making a custom map.
+1. Select a base multiplayer map and import it. This part is actually pretty important. You need to pick a map that has the Mobys you want. For example, if you want your map to have jump pads then you need to pick a base multiplayer map that has jump pads.
+2. Do an initial build/patch and test to make sure that the base multiplayer map imported well
+3. Delete all Ties, Tfrags, and Shrubs from the base multiplayer map that will not be used in the final design (if unsure, just disable them). Unless your map is just the base multiplayer map with some minor changes, also delete the Collision and Occlusion.
+4. If using a singleplayer map, import that.
+5. Delete all Cuboids, Splines, Cameras, Occlusion, and Ambient Sounds from the singleplayer map.
+6. Go through the singleplayer Ties and set the group ID of each one to `-1`.
+7. Go through the singleplayer Mobys and delete the ones you don't need. Then build/patch and test the map right away to see if the remaining singleplayer Mobys are compatible, or if they will cause crashes (see testing section below). If there are crashes, disable/delete more singleplayer Mobys as needed until there are no crashes.
+8. Move only the base multiplayer map Cuboids 0 and 1 (blue and red base spawns) to the singleplayer map terrain.
+9. Edit the terrain. Build/patch and test occasionally. When complete, test on PS2.
+10. Move Mobys, Cuboids, and Splines from the base multiplayer map to the singleplayer map terrain. Build/patch and test OFTEN. Test on PS2 periodically.
+11. If possible, disable unused Mobys/Cuboids/Splines from the base multiplayer map. This can include any `Unknown (Node Related)` Mobys, whose purpose is currently unknown even by Forge's developers. Build/patch and test immediately on both PS2 and emulator.
+
+## Testing
+About that testing.
+
+While you're making the map, most testing will take place on emulator using Local Play on the patched/modded ISO. Besides playability, the main thing to look for is TLB misses in the PCSX2 log window (enabled from the Tools menu). As a rule of thumb, TLB misses on PCSX2 correlate with blue screens on PS2 (although the reality is slightly more complicated than that).
+
+Periodically, you should also test on the UNmodded ISO online with PCSX2 (TLB misses can occur online that didn't occur in local play), and on PS2. If there are TLB misses on PCSX2, there will definitely be blue screens on PS2.
