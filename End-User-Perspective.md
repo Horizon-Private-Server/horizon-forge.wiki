@@ -1,5 +1,3 @@
-2/10/25: Under construction!
-
 This page contains tips and perspective from community members who have made custom maps using Forge, but who are not part of the Forge development team.
 
 # DeathBySnowman
