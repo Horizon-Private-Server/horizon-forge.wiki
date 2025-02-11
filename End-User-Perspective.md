@@ -12,7 +12,7 @@ I have no reason to lie here, so I'll start like this - creating a custom map is
 
 Anyway - I also want to say that if you are determined enough, you CAN do this. It has been my dream for a long time to make a custom map for UYA. I think I wanted to do it even before Badger and Dan made the first custom maps in the PS3 era - but it never felt possible for me to do so. To that end, using Forge and creating Starship was an amazing experience which fulfilled a childhood wish. If you think you'll get something similar out of making your first map, even if no one ends up playing it, then you should absolutely try it out. I do recommend starting with a simpler map than I did. I also recommend reading through that [main documentation page](https://github.com/Horizon-Private-Server/horizon-forge/wiki/Getting-Started), and if you're more of a visual learner also checking out Dan's demo vids ([part 1](https://www.youtube.com/watch?v=r26Nk1ftxZ4) and [part 2](https://www.youtube.com/watch?v=B9UVXtCADsc)). I actually got this far without watching those, other than one bit of part 2 for the minimap. But above all I recommend following your passion.
 
-Still here? Here are some notes that I compiled from trial and error, and asking tons of questions in the `#mapmaking` help area on our [Discord](https://rac-horizon.com/discord).
+Still here? Here are some messy notes that I compiled from trial and error, and also from asking tons of questions in the `#mapmaking` help area on our [Discord](https://rac-horizon.com/discord).
 
 ## General
 These are general tips for using Forge.
