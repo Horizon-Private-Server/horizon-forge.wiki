@@ -34,6 +34,9 @@ This is the general workflow for making a custom map.
 9. Edit the terrain. Build/patch and test occasionally. When complete, test on PS2.
 10. Move Mobys, Cuboids, and Splines from the base multiplayer map to the singleplayer map terrain. Build/patch and test OFTEN. Test on PS2 periodically.
 11. If possible, disable unused Mobys/Cuboids/Splines from the base multiplayer map. This can include any `Unknown (Node Related)` Mobys, whose purpose is currently unknown even by Forge's developers. Build/patch and test immediately on both PS2 and emulator.
+12. Iron out collision issues. Build/patch and test.
+13. Bake the occlusion. Build/patch and test.
+14. Make the minimap. As of this writing, there is no written guide for the minimap. Use the "part 2" video linked above, starting at the 1:19:50 mark.
 
 ## Testing
 About that testing.
@@ -41,3 +44,7 @@ About that testing.
 While you're making the map, most testing will take place on emulator using Local Play on the patched/modded ISO. Besides playability, the main thing to look for is TLB misses in the PCSX2 log window (enabled from the Tools menu). As a rule of thumb, TLB misses on PCSX2 correlate with blue screens on PS2 (although the reality is slightly more complicated than that).
 
 Periodically, you should also test on the UNmodded ISO online with PCSX2 (TLB misses can occur online that didn't occur in local play), and on PS2. If there are TLB misses on PCSX2, there will definitely be blue screens on PS2.
+
+Besides TLB misses, a couple of other things to look out for:
+- `.wad` file size: This must be less than about 15 MB. If your `.wad` file is too large, the PCSX2 log window will output a "Trap exception at 0x00469eb8" error, and the map will not load.
+- `.sound` file size: This must be less than about 1900 KB. If your `.sound` file is too large, sound effects like jumping/shooting/etc. will not play correctly in game. Singleplayer map Mobys can have sound attached to them, which increase the `.sound` file size even when those sounds don't work in-game.
