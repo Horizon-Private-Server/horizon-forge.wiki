@@ -108,4 +108,4 @@ Other random stuff that didn't fit anywhere else.
   - (If applicable) Vehicle Pad Ties
   - (If applicable) Anti-vehicle barrier Moby
   - (If applicable) Weapon crates that are tied to the node
-- When dealing with frame lag during testing, enable the Debug setting in the patch menu and look at the EE and GS values during the laggy moments. If the EE is above 8ms, there are likely too many Mobys being activated/some other issue with Mobys. If the GS is consistently above 10 ms, then there are occlusion issues.
+- When dealing with frame lag during testing, enable the Debug setting in the patch menu and look at the EE and GS values during the laggy moments. If the EE is above 8ms, there are likely too many Mobys being activated/some other issue with Mobys. If the GS is consistently above 8 ms, then there are occlusion issues.
