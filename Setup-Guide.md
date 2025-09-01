@@ -6,7 +6,7 @@ This page provides a step-by-step guide for setting up Forge on your machine.
   - [Unity Editor](#1-unity-editor)
   - [Blender](#2-blender)
   - [Git](#3-git)
-  - [.NET Core Runtime 3.1](#4-net-core-runtime-31)
+  - [.NET Core Runtime 3.1](#4-windows-only-net-core-desktop-runtime-31)
   - [Game ISOs](#5-ratchet-and-clank-isos)
 - [Setup](#setup)
   - [Download Forge](#1-download-forge)
@@ -29,7 +29,21 @@ Unity does require you to have an account and a personal license. It's free.
 
 Forge relies on Blender for many 3D model related operations. Though there is some flexibility in terms of which versions of Blender are supported, it is recommended to stay up to date with the latest version. 
 
+### Windows
+
 You can find the installer for Blender [here](https://www.blender.org/download/). You may also install Blender through Steam, if convenient.
+
+### Linux
+
+For Linux users, it is recommended to manually download and install blender alongside forge. This isn't required but it is the most reliable option.
+
+```sh
+cd ~/Desktop # or some directory of your choosing
+wget https://download.blender.org/release/Blender4.5/blender-4.5.2-linux-x64.tar.xz
+tar xf blender-4.5.2-linux-x64.tar.xz
+rm -rf blender-4.5.2-linux-x64.tar.xz
+chmod +x ./blender-4.5.2-linux-x64/blender
+```
 
 > NOTE: There is a bug with Blender 4.1 that removes vertex colors from exported glb files. This breaks the rebuilding of the skymesh. This bug is fixed in 4.2.
 
@@ -39,7 +53,9 @@ Git is required for Forge to manage some of its dependencies.
 
 If on Windows please use this installer: [Git for Windows](https://gitforwindows.org/). After installation a reboot is required.
 
-## 4. .NET Core Desktop Runtime 3.1
+## 4. [WINDOWS ONLY] .NET Core Desktop Runtime 3.1
+
+> NOTE: This is for Windows users only. If you are on Linux please skip to the next step.
 
 An important piece of Forge runs on .NET Core 3.1. Please navigate [here](https://dotnet.microsoft.com/en-us/download/dotnet/3.1) and download the latest ".NET Desktop Runtime 3.1" x64 installer.
 
@@ -63,7 +79,7 @@ The ISOs for each game can be ripped from your physical disk.
 
 ## 1. Download Forge
 
-Navigate to the [releases tab](https://github.com/Horizon-Private-Server/horizon-forge/releases/latest) and download the latest `forge.zip` and `tools-windows.zip`.
+Navigate to the [releases tab](https://github.com/Horizon-Private-Server/horizon-forge/releases/latest) and download the latest `forge.zip` and `tools-windows.zip` or `tools-linux.zip` if on Linux.
 
 Unzip `forge.zip` into a directory of your choosing. We **highly** recommend placing the directory on an SSD as Forge uses a lot of file operations when building maps.
 
@@ -71,8 +87,17 @@ Once done, you should have a directory inside that looks like this:
 ![setup-part0](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/43f0974b-5d6b-4242-9efa-bee73d2c71fb)
 
 
-Go ahead and unzip the `tools-windows.zip` directory into the one shown above. The result should be a newly created `tools` directory inside like so:
+Go ahead and unzip the `tools-windows.zip` (or `tools-linux.zip`) file into the directory shown above. The result should be a newly created `tools` directory like so:
 ![setup-part1](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/36477925-e0f8-4f2e-9098-a7d47ef69510)
+
+## 1.5 [LINUX ONLY] Configure the tools
+
+If on Linux, you must allow some of the tools files to be executed. You may open a terminal in the new `tools` directory and run the following commands:
+
+```sh
+chmod +x ./packer/DL.Level
+chmod +x ./wrench/wrenchbuild
+```
 
 ## 2. Open the project in Unity
 
@@ -83,6 +108,8 @@ Either inside of Unity Hub or the Editor, open the newly created directory that 
 ## 3. Configure Forge Settings
 
 After the editor has loaded, you will be greeted with a first-time startup window asking you to complete a few things. Step 1 you should have already completed successfully. That's the [dependencies step](#dependencies) above.
+
+#### If you are on Linux you will have to provide a path to your blender executable.
 
 ![setup-part3](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/7604ec56-8b8f-486e-bf75-8f52e19d2c15)
 
