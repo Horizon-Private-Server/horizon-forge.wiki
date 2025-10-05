@@ -1,5 +1,6 @@
 This page provides a step-by-step guide for setting up Forge on your machine.
-> NOTE: Forge is Windows only at the moment.
+
+Forge is supported on Windows, Linux, and Mac OSX.
 
 # Table of Contents
 - [Dependencies](#dependencies)
@@ -45,6 +46,10 @@ rm -rf blender-4.5.2-linux-x64.tar.xz
 chmod +x ./blender-4.5.2-linux-x64/blender
 ```
 
+### Mac OSX
+
+For Mac users, you may manually install Blender via their website. You will need to provide a path to Blender in forge. Typically that will be `/Applications/Blender.app/Contents/MacOS/Blender`.
+
 > NOTE: There is a bug with Blender 4.1 that removes vertex colors from exported glb files. This breaks the rebuilding of the skymesh. This bug is fixed in 4.2.
 
 ## 3. Git
@@ -79,7 +84,7 @@ The ISOs for each game can be ripped from your physical disk.
 
 ## 1. Download Forge
 
-Navigate to the [releases tab](https://github.com/Horizon-Private-Server/horizon-forge/releases/latest) and download the latest `forge.zip` and `tools-windows.zip` or `tools-linux.zip` if on Linux.
+Navigate to the [releases tab](https://github.com/Horizon-Private-Server/horizon-forge/releases/latest) and download the latest `forge.zip` and either `tools-windows.zip`, `tools-linux.zip`, or `tools-macosx.zip` depending on your OS.
 
 Unzip `forge.zip` into a directory of your choosing. We **highly** recommend placing the directory on an SSD as Forge uses a lot of file operations when building maps.
 
@@ -87,16 +92,22 @@ Once done, you should have a directory inside that looks like this:
 ![setup-part0](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/43f0974b-5d6b-4242-9efa-bee73d2c71fb)
 
 
-Go ahead and unzip the `tools-windows.zip` (or `tools-linux.zip`) file into the directory shown above. The result should be a newly created `tools` directory like so:
+Go ahead and unzip the `tools-*.zip` file into the directory shown above. The result should be a newly created `tools` directory like so:
 ![setup-part1](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/36477925-e0f8-4f2e-9098-a7d47ef69510)
 
-## 1.5 [LINUX ONLY] Configure the tools
+## 1.5 [LINUX/MAC ONLY] Configure the tools
 
-If on Linux, you must allow some of the tools files to be executed. You may open a terminal in the new `tools` directory and run the following commands:
+If on Linux or Mac OS, you must allow some of the tools files to be executed. You may open a terminal in the new `tools` directory and run the following commands:
 
 ```sh
 chmod +x ./packer/DL.Level
 chmod +x ./wrench/wrenchbuild
+```
+
+If on Mac OSX, you will also have to run the following command to tell your machine to trust the executables. This will prompt you for your password.
+
+```sh
+sudo xattr -r -d com.apple.quarantine .
 ```
 
 ## 2. Open the project in Unity
@@ -109,7 +120,7 @@ Either inside of Unity Hub or the Editor, open the newly created directory that 
 
 After the editor has loaded, you will be greeted with a first-time startup window asking you to complete a few things. Step 1 you should have already completed successfully. That's the [dependencies step](#dependencies) above.
 
-#### If you are on Linux you will have to provide a path to your blender executable.
+#### If you are on Linux or Mac OSX you will have to provide a path to your blender executable.
 
 ![setup-part3](https://github.com/Horizon-Private-Server/horizon-forge/assets/2020854/7604ec56-8b8f-486e-bf75-8f52e19d2c15)
 
