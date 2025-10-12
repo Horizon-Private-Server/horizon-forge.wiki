@@ -22,9 +22,7 @@ Forge is supported on Windows, Linux, and Mac OSX.
 Horizon Forge runs inside of a specific version of the Unity Editor. To run Forge you must install the 2022.3.33f1 release of the Unity Editor.
 You can find the installer for it [here](https://unity.com/releases/editor/archive).
 
-You may also download the [Unity Hub](https://unity.com/download) to help manage different projects and editor installations.
-
-Unity does require you to have an account and a personal license. It's free.
+You will also need to create a Unity account and a personal license. It's free. Download the [Unity Hub](https://unity.com/download) in order to activate your license and manage your different projects.
 
 ## 2. Blender
 
