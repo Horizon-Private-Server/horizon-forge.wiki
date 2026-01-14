@@ -7,6 +7,7 @@ Below is a table of contents to help you navigate the docs. If there are any inc
 - [[Getting Started using Forge|Getting Started]]
 - [[Assets|Assets]]
 - [[End User Perspective|End User Perspective]]
+- [[Hosting your map on GitHub|Hosting your map on GitHub]]
 
 ## Supported Titles for Export
 Includes games that Forge can export custom maps to.
