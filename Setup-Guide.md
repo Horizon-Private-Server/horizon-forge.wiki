@@ -26,11 +26,11 @@ You will also need to create a Unity account and a personal license. It's free. 
 
 ## 2. Blender
 
-Forge relies on Blender for many 3D model related operations. Though there is some flexibility in terms of which versions of Blender are supported, it is recommended to stay up to date with the latest version. 
+Forge relies on Blender 4.5 for many 3D model related operations. Though there is some flexibility in terms of which versions of Blender are supported, it is recommended to use version 4.5 as it is the last version of Blender to natively support Collada files.
 
 ### Windows
 
-You can find the installer for Blender [here](https://www.blender.org/download/). You may also install Blender through Steam, if convenient.
+You can find the installer for Blender 4.5 [here](https://www.blender.org/download/releases/4-5/). You may also install Blender through Steam, if convenient.
 
 ### Linux
 
