@@ -25,7 +25,7 @@ These are general tips for using Forge.
 This is the general workflow for making a custom map.
 1. Select a base multiplayer map and import it. This initial selection is actually pretty important, because you need to pick a map that has the Mobys you want. For example, if you want your map to have jump pads then you need to pick a base multiplayer map that has jump pads. If you want your map to have water, then you need to pick a base multiplayer map that has water.
 2. Do an initial build/patch and test to make sure that the base multiplayer map imported well.
-3. Delete all Ties, Tfrags, and Shrubs from the base multiplayer map that will not be used in the final design (if unsure, just disable them. Be sure not to delete Ties that have a group ID of something other than -1). Unless your map is just the base multiplayer map with some minor changes, also delete the Collision, Occlusion Octants, Ambient Sounds, and Sky.
+3. Delete all Ties, Tfrags, and Shrubs from the base multiplayer map that will not be used in the final design (if unsure, just disable them. Be sure not to delete Ties that have a group ID of something other than -1). Unless your map is just the base multiplayer map with some minor changes, also delete the Occlusion Octants and Ambient Sounds. The Collision and Sky will be replaced in the next step.
 4. If using a singleplayer map, import that. Be sure to "Replace" the Collision and Sky.
 5. Delete all Cuboids, Splines, Cameras, Occlusion, and Ambient Sounds from the singleplayer map.
 6. Go through the singleplayer Ties and set the group ID of each one to `-1`.
