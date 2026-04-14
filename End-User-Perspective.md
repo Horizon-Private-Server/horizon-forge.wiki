@@ -30,7 +30,7 @@ This is the general workflow for making a custom map.
 5. Delete all Cuboids, Splines, Cameras, Occlusion, and Ambient Sounds from the singleplayer map.
 6. Go through the singleplayer Ties and set the group ID of each one to `-1`.
 7. Go through the singleplayer Mobys and delete the ones you don't need. Then build/patch and test the map right away to see if the remaining singleplayer Mobys are compatible, or if they will cause crashes (see testing section below). If there are crashes, disable/delete more singleplayer Mobys as needed until there are no crashes.
-8. Move only the base multiplayer map Cuboids 0 and 1 (blue and red base spawns) to the singleplayer map terrain.
+8. Move only the base multiplayer map Cuboids for the blue and red base spawns (usually 0, and another low number like 1 or 3) to the singleplayer map terrain.
 9. Make sure that the death plane (accessible in the parent Map object) is below the playing area of the map - otherwise there will be intermittent random deaths during testing.
 10. Edit the terrain. Build/patch and test occasionally. When complete, test on PS2.
 11. Move Mobys, Cuboids, Splines, and Cameras from the base multiplayer map to the singleplayer map terrain. Build/patch and test OFTEN. Test on PS2 periodically.
