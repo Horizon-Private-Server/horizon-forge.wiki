@@ -1,7 +1,7 @@
 This page contains tips and perspective from community members who have made custom maps using Forge, but who are not part of the Forge development team.
 
 # DeathBySnowman
-This section was written by DeathBySnowman, after creating my first custom map (Starship Phoenix). Some of the specific notes below might only apply for UYA/R&C 3. But a lot of it should apply for Deadlocked as well.
+This section was written by DeathBySnowman, after creating my first custom map (Starship Phoenix) in spring 2025. Some of the specific notes below might only apply for UYA/R&C 3. But a lot of it should apply for Deadlocked as well. I also went back and added some updates in spring 2026. However, don't assume everything on this page is 100% up to date. The best place to ask about anything Forge-related is in the mapmaking/Forge channels in the Horizon Discord and Horizon Development Discord.
 
 ## Context
 I'm not a developer, and have no experience with video game design of any kind. However, I'm an engineer and that "mindset" definitely helped me continue to forge ahead (pun intended) and put in the time and effort needed to complete Starship.
@@ -22,11 +22,11 @@ These are general tips for using Forge.
 - You can copy/paste positions of objects by accessing the three-dot menu in the upper right corner of the "Transform" section of the Inspector window.
 
 ## Workflow
-This is the general workflow for making a custom map.
+This is the general workflow for making a custom map. With some bits added 
 1. Select a base multiplayer map and import it. This initial selection is actually pretty important, because you need to pick a map that has the Mobys you want. For example, if you want your map to have jump pads then you need to pick a base multiplayer map that has jump pads.
 2. Do an initial build/patch and test to make sure that the base multiplayer map imported well.
-3. Delete all Ties, Tfrags, and Shrubs from the base multiplayer map that will not be used in the final design (if unsure, just disable them). Unless your map is just the base multiplayer map with some minor changes, also delete the Collision and Occlusion.
-4. If using a singleplayer map, import that.
+3. Delete all Ties, Tfrags, and Shrubs from the base multiplayer map that will not be used in the final design (if unsure, just disable them). Unless your map is just the base multiplayer map with some minor changes, also delete the Collision and Occlusion. Unless you want them, also delete the Ambient Sounds and Sky.
+4. If using a singleplayer map, import that. Be sure to "Replace" the Collision and Sky.
 5. Delete all Cuboids, Splines, Cameras, Occlusion, and Ambient Sounds from the singleplayer map.
 6. Go through the singleplayer Ties and set the group ID of each one to `-1`.
 7. Go through the singleplayer Mobys and delete the ones you don't need. Then build/patch and test the map right away to see if the remaining singleplayer Mobys are compatible, or if they will cause crashes (see testing section below). If there are crashes, disable/delete more singleplayer Mobys as needed until there are no crashes.
