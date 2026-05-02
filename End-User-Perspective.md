@@ -84,6 +84,10 @@ The cameras are a bit odd. The base multiplayer map will import with multiple Ca
 2. Change the `1, 2, 4, 8` option to "4" and the `H, D, F` option to "D".
 3. The result will be a human-readable table of PVars. The numbers that are not huge, not 0, and not 5 (again for unknown reasons) correspond to the Cuboid numbers of the "Waiting for Players" cameras. These Cuboids can then be moved around to set up the cameras.
 
+## Ambient Sounds
+These are not really supported in Forge, even though it looks like they are. You're sort of stuck with the ambient sounds from the base multiplayer map.
+BUT - if you ask one of our map development wizards in the Discord, they might be able to help you hack it. :)
+
 ## Texture Modification
 Custom visuals can be added to custom maps by modifying the textures of existing assets. Find the Tie or Shrub that should be edited in the Project area, right-click on one of the textures, and select "Show in Explorer" to locate that texture in File Explorer. It can then be opened in your favorite image editor software.
 
