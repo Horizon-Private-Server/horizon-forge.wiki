@@ -72,6 +72,8 @@ Some notes specific to collision!
 ## Occlusion
 I have fewer notes about Occlusion, as the main written guide covered most of the stuff I ran into. Even if your map is a singleplayer map that had occlusion imported, it will likely be worth it to re-define the octants instead of trying to use the imported ones. EDIT: And when adding new occlusion volumes, don't skip the part about occlusion graphs/omitting negative spaces! I didn't realize the performance impact that extra occlusion octants were having on Starship until two months in. Doing this can make or break the map for PS2 players.
 
+TIP: If you're adding Ties or Tfrags to your map layout, they will be invisible by default in the as-built map. But there's a workaround. You can edit the object's properties in the "Inspector" sidebar and set the occlusion to "All Octants". This is inefficient, but good for early testing because you don't have to take the time to re-bake the occlusion on every rebuild.
+
 Beyond that, the only major issue with the Starship occlusion was with the partially transparent Ties used in the VR Arena. In order to do those, I had to:
 - Define occlusion octants all the way through to the outermost Ties, and...
 - Change the layer of the inner two Ties at the top of the Inspection window to either "TransparentFX" (the one that worked for Starship), or "Ignore Raycast".
