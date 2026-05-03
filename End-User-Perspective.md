@@ -86,7 +86,14 @@ The cameras are a bit odd. The base multiplayer map will import with multiple Ca
 
 ## Ambient Sounds
 These are not really supported in Forge, even though it looks like they are. You're sort of stuck with the ambient sounds from the base multiplayer map.
-BUT - if you ask one of our map development wizards in the Discord, they might be able to help you hack it. :)
+
+BUT - if you ask one of our map development wizards in the Discord, they might be able to help you hack it. :) For Aquatos Sewers SP, Badger helped me replace the default ambient sound (which is the one from Hoven Gorge base map) with the sound and reverb from Aquatos Sewers. The way I did this was:
+1. Import the Ambient Sounds from Aquatos Sewers MP in Forge, which gives sounds labeled 0 (turns out to be the primary drip-drip sound) and 1 (the reverb - basically determined this through trial and error).
+2. Re-size and re-position both sound objects in Forge to cover the walkable area on the map.
+3. In the unpacked files for Aquatos Sewers MP, find the correct ambient sound files (this is the part that Badger helped me with). For Aquatos Sewers MP, it was 0023.
+4. Figure out the equivalent ambient sound file location for your map, based on the base map (thanks again Badger). For Hoven Gorge, it was 0031.
+5. Make a backup of the files at `\levels\[your level]\rc3\assets\sound_remap\sounds\0031`. Then replace all of the files in that folder with the files that were in the Aquatos Sewers MP 0023 folder.
+6. Rebuild your map in Forge and test.
 
 ## Texture Modification
 Custom visuals can be added to custom maps by modifying the textures of existing assets. Find the Tie or Shrub that should be edited in the Project area, right-click on one of the textures, and select "Show in Explorer" to locate that texture in File Explorer. It can then be opened in your favorite image editor software.
