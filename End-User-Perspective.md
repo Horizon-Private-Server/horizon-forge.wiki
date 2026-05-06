@@ -51,7 +51,7 @@ You can change the name of your map (accessible in the parent Map object) to som
 Besides TLB misses, a couple of other things to look out for:
 - `.wad` file size: This must be less than about 15 MB. If your `.wad` file is too large, the PCSX2 log window will output a "Trap exception at 0x00469eb8" error, and the map will not load.
 - `.sound` file size: This must be less than about 1900 KB. If your `.sound` file is too large, sound effects like jumping/shooting/etc. will not play correctly in game. Singleplayer map Mobys can have sound attached to them, which increase the `.sound` file size even when those sounds don't work in-game.
-- Frame lag: Especially relevant on PS2. When dealing with frame lag during testing, enable the Debug setting in the patch menu and look at the EE and GS values during the laggy moments. If the EE is above 8ms, there are likely too many Mobys being activated/some other issue with Mobys. If the GS is consistently above 8 ms, then there are occlusion issues.
+- Frame lag: Especially relevant on PS2. When dealing with frame lag during testing, enable the Debug setting in the patch menu and look at the EE and GS values during the laggy moments. If the EE is above 8ms, there are likely too many Mobys being activated/some other issue with Mobys. If the GS is consistently above 8 ms, then there are occlusion issues. Note that the values WILL be different on PS2 vs. emulator, hence the need to test on both.
 
 ## Collision
 Some notes specific to collision!
