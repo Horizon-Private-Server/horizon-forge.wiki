@@ -74,6 +74,8 @@ I have (slightly) fewer notes about Occlusion, as the main written guide covered
 
 TIP: If you're adding Ties or Tfrags to your map layout, they will be invisible by default in the as-built map. But there's a workaround. You can edit the object's properties in the "Inspector" sidebar and set the occlusion to "All Octants". This is inefficient, but good for early testing because you don't have to take the time to re-bake the occlusion on every rebuild.
 
+ANOTHER TIP: You can create an empty object and add an OcclusionViewer component to it to "preview" the occlusion on the map. Just move the viewer object to the desired location and click "Enable" at the bottom of the Inspector window to view only the objects that are visible from that location.
+
 Beyond that, the only major issue with the Starship occlusion was with the partially transparent Ties used in the VR Arena. In order to do those, I had to:
 - Define occlusion octants all the way through to the outermost Ties, and...
 - Change the layer of the inner two Ties at the top of the Inspection window to either "TransparentFX" (the one that worked for Starship), or "Ignore Raycast".
