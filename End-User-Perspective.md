@@ -80,7 +80,7 @@ Beyond that, the only major issue with the Starship occlusion was with the parti
 
 With Aquatos Sewers SP, there were issues with extra octants getting generated outside of the pipes in some areas even with Sticky toggled on - basically a square peg in a circular hole problem. In game, the walls would appear to temporarily be invisible when the camera "caught" one of those extra octants. I addressed this and optimized the occlusion by doing two things:
 - Adding even more carefully placed Occlusion Volumes around the edges and ticking the "Negate" box in the inspector - this ensures that octants will NOT be generated in those areas. I used this trick around the top edges of the main pipe, the side edges of each little circular "room", and the inside of "elbow" (corner) sections of pipe.
-- Adding thin "Cubes" and setting them up as "occlusion walls" between certain groups of pipes. These objects must be set to the OCCLUSION_BAKE layer, then the bake will treat them as "walls" that cannot be seen through by the camera.
+- Adding thin "Cubes" and setting them up as "occlusion walls" between certain groups of pipes. These objects must be set to the OCCLUSION_BAKE layer, then the bake will treat them as "walls" that cannot be seen through by the camera. Note that these should generally not be placed anywhere that the player can see, because everything behind them will be invisible.
 
 ## Cameras
 The cameras are a bit odd. The base multiplayer map will import with multiple Camera objects. Of these, only Camera 0 is relevant to us (Cameras 1-X have an unknown purpose). Camera 0 controls the "Waiting for Players" spinning views. In order to decipher which Cuboids (NOT Cameras) are used to define these views:
